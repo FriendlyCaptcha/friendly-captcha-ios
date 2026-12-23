@@ -11,27 +11,6 @@ permissions:
   id-token: write
 
 jobs:
-  cocoapods:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Check version
-        run: |
-          VERSION=$(cat FriendlyCaptcha.podspec | grep version | grep -Eo '\d+\.\d+\.\d+')
-          if [ "$VERSION" != "${{ github.event.release.tag_name }}" ]; then
-            echo "Version mismatch: FriendlyCaptcha.podspec is $VERSION, but release tag is ${{ github.event.release.tag_name }}"
-            exit 1
-          fi
-
-      - name: Select Xcode
-        run: sudo xcodes select 26.6 && xcodebuild -version
-
-      - name: Push to CocoaPods
-        run: pod trunk push FriendlyCaptcha.podspec
-        env:
-          COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TRUNK_TOKEN }}
-
   docs:
     environment:
       name: github-pages
@@ -42,13 +21,10 @@ jobs:
         uses: actions/checkout@v4
       - name: Select Xcode
         run: sudo xcodes select 26.6 && xcodebuild -version
-      - name: Setup CocoaPods
-        run: pod install
-        working-directory: Example
       - name: Generate Documentation
         run: |
           xcodebuild docbuild \
-            -workspace Example/FriendlyCaptcha.xcworkspace \
+            -project FriendlyCaptcha.xcodeproj \
             -scheme 'FriendlyCaptcha' \
             -derivedDataPath /tmp/docbuild \
             -destination 'generic/platform=iOS'

@@ -8,7 +8,7 @@ This folder contains three example apps that demonstrate how to use the Friendly
 | Example_ObjC | UIKit | Objective-C | [ViewController.m](https://github.com/FriendlyCaptcha/friendly-captcha-ios/blob/main/Example/ObjectiveC/ViewController.m) |
 | Example_SwiftUI | SwiftUI | Swift | [ContentView.swift](https://github.com/FriendlyCaptcha/friendly-captcha-ios/blob/main/Example/SwiftUI/ContentView.swift) |
 
-To run an example app in Xcode, clone the repo, and run `pod install` from the Example directory first. Then, start Xcode and, when prompted to open an existing project, open the xcworkspace located at `Example/FriendlyCaptcha.xcworkspace`. Make sure the desired example app scheme is selected, along with an iOS Simulator:
+To run an example app in Xcode, clone the repo and open `Example/FriendlyCaptcha.xcodeproj` in Xcode. Xcode resolves the Swift package dependencies, including the SDK from your local checkout. Make sure the desired example app scheme is selected, along with an iOS Simulator:
 
 ![Xcode scheme and destination selector](https://raw.githubusercontent.com/FriendlyCaptcha/friendly-captcha-ios/main/screenshots/xcode-top-bar.png)
 
