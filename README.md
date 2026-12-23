@@ -1,5 +1,5 @@
 # Friendly Captcha iOS SDK
-[![Cocoapods Version](https://img.shields.io/cocoapods/v/FriendlyCaptcha)](https://cocoapods.org/pods/FriendlyCaptcha) [![Cocoapods Platforms](https://img.shields.io/cocoapods/p/FriendlyCaptcha)](https://cocoapods.org/pods/FriendlyCaptcha) [![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat)](https://github.com/Carthage/Carthage)
+[![Carthage compatible](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat)](https://github.com/Carthage/Carthage)
 
 The Friendly Captcha iOS SDK allows you to easily integrate [Friendly Captcha](https://friendlycaptcha.com) into your iOS applications.
 
@@ -7,7 +7,7 @@ The Friendly Captcha iOS SDK allows you to easily integrate [Friendly Captcha](h
 
 ## Installation
 
-This SDK is available via CocoaPods and Carthage. You can find the latest version number on the [Releases](https://github.com/FriendlyCaptcha/friendly-captcha-ios/releases) page.
+This SDK is available via Swift Package Manager and Carthage. You can find the latest version number on the [Releases](https://github.com/FriendlyCaptcha/friendly-captcha-ios/releases) page.
 
 ### SPM
 
@@ -28,21 +28,13 @@ Add the following line to your `Cartfile`:
 github "FriendlyCaptcha/friendly-captcha-ios" ~> 1.0.5
 ```
 
-### CocoaPods
-
-Add the following line to your `Podfile`:
-
-```
-pod 'FriendlyCaptcha', '~> 1.0.5'
-```
-
 ## Documentation
 
 The full API reference for the SDK is available [here](https://friendlycaptcha.github.io/friendly-captcha-ios/documentation/friendlycaptcha).
 
 ## Supported Platforms
 
-This SDK has been successfully built and run targeting **iOS 10**. On CocoaPods, it has been successfully packaged with a minimum target of **iOS 9**. Theoretically, it should be fully functional as far back as **iOS 8**, but due to tooling constraints, support for versions earlier than iOS is offered on a "best effort" basis.
+This SDK has been successfully built and run targeting **iOS 10**. Theoretically, it should be fully functional as far back as **iOS 8**, but due to tooling constraints, support for versions earlier than iOS is offered on a "best effort" basis.
 
 If you have trouble with the above installation methods, it should be possible to simply copy [the Swift files in `FriendlyCaptcha/Classes`](https://github.com/FriendlyCaptcha/friendly-captcha-ios/tree/main/FriendlyCaptcha/Classes) into your (>= iOS 8) project.
 
@@ -52,13 +44,13 @@ This repository contains 3 minimal example apps to show how to integrate Friendl
 
 ### Testing
 
-Tests for the SDK are located [in the `Example` directory](https://github.com/FriendlyCaptcha/friendly-captcha-ios/tree/main/Example/Tests). This appears to be [an artifact of how CocoaPods structures a library](https://github.com/CocoaPods/CocoaPods/issues/4755#issuecomment-170940549).
+Tests for the SDK are located [in the `Example` directory](https://github.com/FriendlyCaptcha/friendly-captcha-ios/tree/main/Example/Tests).
 
 If running the tests in Xcode, make sure that the `Example_UIKit` scheme is selected. You can also run the tests from the command line:
 
 ```
 xcodebuild \
-  -workspace Example/FriendlyCaptcha.xcworkspace \
+  -project Example/FriendlyCaptcha.xcodeproj \
   -scheme Example_UIKit \
   test \
     -sdk iphonesimulator \

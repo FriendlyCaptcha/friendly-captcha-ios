@@ -17,15 +17,11 @@ jobs:
       - name: select xcode version
         run: sudo xcodes select 26.6 && xcodebuild -version
 
-      - name: install pods
-        run: pod install
-        working-directory: Example
-
       - name: run tests
         run: |
           set -o pipefail && \
           xcodebuild test \
             -enableCodeCoverage YES \
-            -workspace Example/FriendlyCaptcha.xcworkspace \
+            -project Example/FriendlyCaptcha.xcodeproj \
             -scheme Example_UIKit \
             -destination 'platform=iOS Simulator,name=iPhone 17' | xcbeautify --renderer github-actions
