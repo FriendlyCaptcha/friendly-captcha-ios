@@ -34,7 +34,7 @@ The full API reference for the SDK is available [here](https://friendlycaptcha.g
 
 ## Supported Platforms
 
-This SDK has been successfully built and run targeting **iOS 10**. Theoretically, it should be fully functional as far back as **iOS 8**, but due to tooling constraints, support for versions earlier than iOS is offered on a "best effort" basis.
+This SDK has been successfully built and run targeting **iOS 12**. Theoretically, it should be fully functional as far back as **iOS 8**, but due to tooling constraints, support for versions earlier than iOS 12 is offered on a "best effort" basis.
 
 If you have trouble with the above installation methods, it should be possible to simply copy [the Swift files in `FriendlyCaptcha/Classes`](https://github.com/FriendlyCaptcha/friendly-captcha-ios/tree/main/FriendlyCaptcha/Classes) into your (>= iOS 8) project.
 
